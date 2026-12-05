@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNSAID — File 001</title>
+<meta name="description" content="Drop 001: The Silence. 100 pieces. No restock. Join the list for 24h early access.">
+<meta property="og:title" content="UNSAID — File 001 (Classified)">
+<meta property="og:description" content="Some things are better left unsaid. Join the list for 24h early access to Drop 001.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0b;--paper:#121212;--line:#2a2a2a;--ink:#edeae3;--dim:#8a877f;--red:#c8362f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .bar{border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.18em;color:var(--dim);padding:12px 0;text-transform:uppercase}
+  .bar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .stamp{color:var(--red);border:1.5px solid var(--red);padding:0 6px;letter-spacing:.2em}
+  header.wrap{padding:72px 20px 56px;text-align:center}
+  header img.logo{width:min(560px,88%);height:auto;display:block;margin:0 auto}
+  .tag{margin-top:26px;font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+  .r{display:inline-block;background:var(--ink);color:transparent!important;border-radius:1px;user-select:none;cursor:not-allowed;line-height:1.05;vertical-align:middle;transition:background .15s}
+  .r:hover{background:var(--red)}
+  .tag .r{width:5.2em;height:.95em}
+  .denied{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;letter-spacing:.25em;padding:8px 14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+  .denied.on{opacity:1}
+  section{border-top:1px solid var(--line);padding:44px 0}
+  .label{font-size:11px;letter-spacing:.25em;color:var(--dim);text-transform:uppercase;margin-bottom:14px}
+  h2{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,6vw,44px);letter-spacing:.04em;line-height:1.1;margin-bottom:18px}
+  .facts{list-style:none;border:1px solid var(--line)}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .facts li:last-child{border-bottom:0}
+  .facts span:first-child{color:var(--dim)}
+  form{display:grid;gap:12px;margin-top:22px}
+  .row{display:grid;grid-template-columns:110px 1fr;gap:8px}
+  input,select{width:100%;background:var(--paper);border:1px solid var(--line);color:var(--ink);font:inherit;padding:13px 14px;border-radius:0;outline:none}
+  input:focus,select:focus{border-color:var(--ink)}
+  input::placeholder{color:#5d5b56}
+  button{background:var(--ink);color:var(--bg);border:0;font:600 14px "IBM Plex Mono",monospace;letter-spacing:.3em;padding:16px;cursor:pointer;text-transform:uppercase}
+  button:hover{background:#fff}
+  button:disabled{opacity:.6;cursor:wait}
+  .fine{font-size:11px;color:var(--dim);line-height:1.5}
+  .granted{display:none;border:1px solid var(--ink);padding:26px 20px;text-align:center;margin-top:22px}
+  .granted.on{display:block}
+  .granted .big{font-family:"Archivo Black",sans-serif;font-size:clamp(26px,6vw,38px);letter-spacing:.06em}
+  .granted .num{font-size:20px;letter-spacing:.2em;margin:8px 0 14px;color:var(--red)}
+  .err{color:var(--red);font-size:12px;min-height:1em}
+  .hp{position:absolute;left:-9999px}
+  .profile{border:1px solid var(--line)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .pair figure{position:relative;border:1px solid var(--line)}
+  .pair img{display:block;width:100%;height:auto}
+  .pair figcaption{position:absolute;left:8px;top:8px;background:var(--bg);font-size:10px;letter-spacing:.2em;padding:2px 6px}
+  .kv{padding:16px;font-size:13px}
+  .kv div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .kv div:last-child{border-bottom:0}
+  .kv b{font-weight:400;color:var(--dim)}
+  .kv .r{width:6em;height:.95em}
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:11px;letter-spacing:.2em;color:var(--dim);text-align:center;text-transform:uppercase}
+  footer a{text-decoration:none;color:var(--ink)}
+  @media (max-width:560px){
+    header.wrap{padding:52px 20px 40px}
+    .pair{grid-template-columns:1fr}
+    .row{grid-template-columns:96px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="denied" id="denied">ACCESS DENIED</div>
+
+<div class="bar"><div class="wrap"><span>File 001 // <span class="stamp">Classified</span></span><span>Clearance: list only</span></div></div>
+
+<header class="wrap">
+  <img class="logo" src="assets/logo.svg" alt="UNSAID">
+  <p class="tag">Some things are <span class="r" title="redacted">better</span> left <span class="r" title="redacted">unsaid</span></p>
+</header>
+
+<main class="wrap">
+  <section>
+    <p class="label">Drop 001</p>
+    <h2>THE SILENCE.</h2>
+    <ul class="facts">
+      <li><span>Pieces</span><span>100</span></li>
+      <li><span>Restock</span><span>Never</span></li>
+      <li><span>Item</span><span>Heavyweight black hoodie</span></li>
+      <li><span>Release date</span><span><span class="r" style="width:7em;height:.95em">soon</span></span></li>
+      <li><span>The list</span><span>Gets in 24h early</span></li>
+    </ul>
+    <div class="pair">
+      <figure><img src="assets/front.jpg" alt="UNSAID hoodie, front: small U_ mark on the chest" loading="lazy"><figcaption>EXHIBIT A — FRONT</figcaption></figure>
+      <figure><img src="assets/back.jpg" alt="UNSAID hoodie, back: UNS_ID, some things are [redacted] left [redacted]" loading="lazy"><figcaption>EXHIBIT B — BACK</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="join">
+    <p class="label">Request access</p>
+    <h2>JOIN THE LIST.</h2>
+    <p>The doors open for the list first. Everyone else waits 24 hours. Most of them will miss it.</p>
+
+    <form id="form" novalidate>
+      <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+      <input type="text" name="instagram" placeholder="@instagram (optional)" autocomplete="off">
+      <div class="row">
+        <select name="cc" aria-label="Country code">
+          <option value="+1">+1 US</option><option value="+44">+44 UK</option><option value="+33">+33 FR</option>
+          <option value="+49">+49 DE</option><option value="+34">+34 ES</option><option value="+39">+39 IT</option>
+          <option value="+31">+31 NL</option><option value="+32">+32 BE</option><option value="+41">+41 CH</option>
+          <option value="+212">+212 MA</option><option value="+971">+971 AE</option><option value="+966">+966 SA</option>
+          <option value="+61">+61 AU</option><option value="+1CA">+1 CA</option><option value="">Other</option>
+        </select>
+        <input type="tel" name="phone" placeholder="phone for drop alerts (optional)" autocomplete="tel">
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="btn">Request access</button>
+      <p class="err" id="err"></p>
+      <p class="fine">One email per drop. No spam. If you add a phone number you agree to a few text alerts per drop; reply STOP anytime. Standard rates may apply.</p>
+    </form>
+
+    <div class="granted" id="granted">
+      <div class="big">ACCESS GRANTED.</div>
+      <div class="num" id="num">MEMBER #0000</div>
+      <p class="fine">You'll hear from us before the doors open. Don't tell anyone.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Subject profile</p>
+    <div class="profile">
+      <div class="kv">
+        <div><b>Name</b><span class="r">redacted</span></div>
+        <div><b>Words spoken</b><span>0</span></div>
+        <div><b>Aura</b><span>Unmeasurable</span></div>
+        <div><b>Reservations needed</b><span>Never</span></div>
+        <div><b>Last seen</b><span>Rooftop, table 1</span></div>
+        <div><b>Waiting list</b><span>Skipped</span></div>
+        <div><b>Explains himself</b><span>No</span></div>
+        <div><b>Status</b><span class="r">redacted</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://instagram.com/unsaid.club" target="_blank" rel="noopener">@unsaid.club</a><br>
+  This file will not be repeated.
+</footer>
+
+<script>
+/* ===== CONFIG: paste your Google Apps Script Web App URL here (see README) ===== */
+const SIGNUP_URL = "https://script.google.com/macros/s/AKfycbyFhR0Ht5pd3Tq1x3tfebpakciT_i8BniVGZ4IX_ph5XuliDigyarNDdbP5Em3yBuwRcQ/exec";
+/* ================================================================================ */
+
+const $ = id => document.getElementById(id);
+let t;
+document.querySelectorAll('.r').forEach(el => el.addEventListener('click', () => {
+  $('denied').classList.add('on'); clearTimeout(t); t = setTimeout(() => $('denied').classList.remove('on'), 1100);
+}));
+
+function showGranted(n){
+  $('form').style.display = 'none';
+  $('num').textContent = 'MEMBER #' + String(n || 0).padStart(4, '0');
+  $('granted').classList.add('on');
+}
+try { const saved = localStorage.getItem('unsaid_member'); if (saved) showGranted(saved); } catch(e) {}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = $('err');
+  err.textContent = '';
+  if (f.website.value) return;                       // bot trap
+  const email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email.'; return; }
+  const phoneDigits = f.phone.value.replace(/[^\d]/g, '');
+  const data = {
+    email,
+    instagram: f.instagram.value.trim().replace(/^@?/, f.instagram.value.trim() ? '@' : ''),
+    phone: phoneDigits ? (f.cc.value.replace('CA','') + ' ' + phoneDigits) : '',
+    source: new URLSearchParams(location.search).get('src') || document.referrer || 'direct',
+    ts: new Date().toISOString()
+  };
+  $('btn').disabled = true; $('btn').textContent = 'Verifying…';
+  let member = null;
+  try {
+    if (!SIGNUP_URL) throw new Error('no-endpoint');
+    const res = await fetch(SIGNUP_URL, { method: 'POST', body: JSON.stringify(data) }); // text/plain: no CORS preflight
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'failed');
+    member = out.member;
+  } catch (e2) {
+    if (String(e2.message) === 'no-endpoint') { member = Math.floor(40 + Math.random() * 20); console.warn('SIGNUP_URL not set — demo mode, nothing saved.'); }
+    else { err.textContent = 'Signal lost. Try again.'; $('btn').disabled = false; $('btn').textContent = 'Request access'; return; }
+  }
+  try { localStorage.setItem('unsaid_member', member); } catch(e) {}
+  showGranted(member);
+});
+</script>
+</body>
+</html>
